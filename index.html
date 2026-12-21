@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Schedule III statement builder</title>
 <meta name="claude:search" content="Web app that turns an uploaded trial balance into Schedule III Division I financial statements for Indian companies. You map each ledger to Type 1, Type 2, Class 1 and Class 2, and it prepares the balance sheet, profit and loss, cash flow, notes, ratios and checks, with Excel and PDF downloads. Deep green header with figures on top and tabs below. Also known as balance sheet automation or FS software.">
+<meta name="author" content="Sadhaasivan J">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -37,15 +38,18 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{t
 .chk{list-style:none;margin:0;padding:0}.chk li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.chk .tag{flex:0 0 62px;text-align:center}.chk p{margin:0;flex:1}.chk button{flex:none}
 #toast{position:fixed;left:50%;translate:-50%;bottom:22px;background:#10201d;color:#fff;padding:12px 18px;border-radius:8px;max-width:88vw;z-index:9}#toast:empty{display:none}
 .info{background:var(--lime);color:#17331f;padding:10px 0}.info .row{justify-content:space-between}.info .b.s{color:#00463c;border-color:#00463c}
+.by{color:#cfe6df;font-size:14px;display:inline-block;padding:4px 0}
+footer{background:var(--deep);color:#cfe6df;padding:18px 0;font-size:14px}footer .row{justify-content:space-between}footer a{color:#fff;display:inline-block;padding:8px 0}
 @media(max-width:640px){.strip{grid-template-columns:1fr 1fr}.strip b{font-size:20px}h1{font-size:22px}.sign{grid-template-columns:1fr}.paper table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><h1>Schedule III statement builder</h1><div class="row"><select id="pick" aria-label="Company and year"></select><button type="button" class="b s" data-a="undo" id="undo" hidden>Undo</button><button type="button" class="b s" data-a="newco">New company</button><button type="button" class="b s" data-a="openfile">Open company file</button><input type="file" id="pf" accept=".json" hidden></div></div><div class="strip" id="strip"></div><nav aria-label="Steps"></nav></div></header>
+<header><div class="wrap"><div class="top"><div><h1>Schedule III statement builder</h1><a class="by" href="https://sadhaasivanj.github.io/" target="_blank" rel="noopener">Created by Sadhaasivan J</a></div><div class="row"><select id="pick" aria-label="Company and year"></select><button type="button" class="b s" data-a="undo" id="undo" hidden>Undo</button><button type="button" class="b s" data-a="newco">New company</button><button type="button" class="b s" data-a="openfile">Open company file</button><input type="file" id="pf" accept=".json" hidden></div></div><div class="strip" id="strip"></div><nav aria-label="Steps"></nav></div></header>
 <div class="info" id="info" hidden><div class="wrap row"><span>This is an invented sample company. Start your own to upload a trial balance.</span><button type="button" class="b s" data-a="newco">Start my company</button></div></div>
 <main class="wrap"></main>
+<footer><div class="wrap row"><span>© 2026 Sadhaasivan J. All rights reserved.</span><span><a href="https://sadhaasivanj.github.io/" target="_blank" rel="noopener">Portfolio</a> &nbsp; <a href="https://www.linkedin.com/in/sadhaasivan-j-936b7125b/" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script>
