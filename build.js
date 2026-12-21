@@ -1,0 +1,1 @@
+const fs=require('fs');let h=fs.readFileSync(__dirname+'/src/shell.html','utf8');for(const [k,f] of [['CSS','style.css'],['ENGINE','engine.js'],['REPORT','report.js'],['APP','app.js']])h=h.replace('/*'+k+'*/',()=>fs.readFileSync(__dirname+'/src/'+f,'utf8'));fs.writeFileSync(__dirname+'/index.html',h);console.log(h.length);
